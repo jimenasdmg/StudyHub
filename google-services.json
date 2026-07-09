@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "624388030823",
+    "project_id": "studyhub-d796b",
+    "storage_bucket": "studyhub-d796b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624388030823:android:66dcfb905776c72bd76fc2",
+        "android_client_info": {
+          "package_name": "com.studyhub.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "624388030823-972utqjqhcp7kff0ge9ar8u9cgf6ml1e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.studyhub.app",
+            "certificate_hash": "deac9ecc1d10c4160497196ca4a6b1456586a8e3"
+          }
+        },
+        {
+          "client_id": "624388030823-uv0utrt97euhl9c8h80if3fm449fe38c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0iTWssC4ViEUjKEX_aKDWfhvedgDVcok"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624388030823-uv0utrt97euhl9c8h80if3fm449fe38c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "624388030823-ag4pl7d6q11dkid485po731972stjqoo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.studyhub.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

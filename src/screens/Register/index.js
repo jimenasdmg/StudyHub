@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
@@ -15,11 +14,26 @@ import Logo from "../../components/Logo";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 
-import { COLORS } from "../../constants/theme";
+import styles from "./styles";
+import useRegisterController from "./controller";
 
 export default function Register({ navigation }) {
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    confirmPassword,
+    setConfirmPassword,
+    loading,
+    handleRegister,
+    goBackToLogin,
+  } = useRegisterController(navigation);
+
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       <LinearGradient
         colors={["#5B5FEF", "#7C3AED"]}
         start={{ x: 0, y: 0 }}
@@ -38,26 +52,30 @@ export default function Register({ navigation }) {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 24}
       >
-        <SafeAreaView style={{ flex: 1 }} edges={["left", "right", "bottom"]}>
-          <ScrollView
-            contentContainerStyle={styles.content}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-          >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
             <Text style={styles.title}>Crear cuenta ✨</Text>
 
             <Text style={styles.subtitle}>Completa los datos para comenzar.</Text>
 
-            <Input icon="person-outline" placeholder="Nombre completo" />
+            <Input icon="person-outline" placeholder="Nombre completo" value={name} onChangeText={setName} />
 
-            <Input icon="mail-outline" placeholder="Correo electrónico" />
+            <Input icon="mail-outline" placeholder="Correo electrónico" value={email} onChangeText={setEmail} />
 
-            <Input icon="lock-closed-outline" placeholder="Contraseña" secureTextEntry />
+            <Input icon="lock-closed-outline" placeholder="Contraseña" secureTextEntry value={password} onChangeText={setPassword} />
 
-            <Input icon="lock-closed-outline" placeholder="Confirmar contraseña" secureTextEntry />
+            <Input icon="lock-closed-outline" placeholder="Confirmar contraseña" secureTextEntry value={confirmPassword} onChangeText={setConfirmPassword} />
 
-            <Button title="Crear cuenta" onPress={() => {}} />
+            <Button
+              title={loading ? "Creando cuenta..." : "Crear cuenta"}
+              onPress={handleRegister}
+              disabled={loading}
+            />
 
             <View style={styles.dividerRow}>
               <View style={styles.line} />
@@ -70,113 +88,15 @@ export default function Register({ navigation }) {
               <Text style={styles.googleText}>Continuar con Google</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginTop: 25 }}>
+            <TouchableOpacity onPress={goBackToLogin} style={{ marginTop: 25 }}>
               <Text style={styles.registerRow}>
                 <Text style={styles.registerText}>¿Ya tienes una cuenta? </Text>
                 <Text style={styles.registerLink}>Iniciar sesión</Text>
               </Text>
             </TouchableOpacity>
 
-          </ScrollView>
-        </SafeAreaView>
+        </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-
-  header: {
-    height: 185,
-    borderBottomLeftRadius: 55,
-    borderBottomRightRadius: 55,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  appName: {
-    color: COLORS.white,
-    fontSize: 32,
-    fontWeight: "700",
-  },
-
-  slogan: {
-    color: COLORS.white,
-    marginTop: 8,
-    opacity: 0.9,
-    fontSize: 13,
-  },
-
-  content: {
-    paddingHorizontal: 25,
-    paddingTop: 35,
-    paddingBottom: 40,
-    flexGrow: 1,
-  },
-
-  title: {
-    fontSize: 28,
-    fontWeight: "700",
-    color: COLORS.text,
-  },
-
-  subtitle: {
-    marginTop: 5,
-    marginBottom: 20,
-    color: COLORS.subtitle,
-    fontSize: 15,
-  },
-
-  dividerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 20,
-  },
-
-  line: {
-    flex: 1,
-    height: 1,
-    backgroundColor: COLORS.border,
-  },
-
-  or: {
-    marginHorizontal: 10,
-    color: COLORS.subtitle,
-  },
-
-  google: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    height: 55,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 15,
-    marginTop: 20,
-    backgroundColor: COLORS.white,
-  },
-
-  googleText: {
-    marginLeft: 12,
-    fontWeight: "600",
-    color: COLORS.text,
-    fontSize: 16,
-  },
-
-  registerRow: {
-    textAlign: "center",
-  },
-
-  registerText: {
-    color: COLORS.subtitle,
-  },
-
-  registerLink: {
-    color: COLORS.primary,
-    fontWeight: "700",
-  },
-});

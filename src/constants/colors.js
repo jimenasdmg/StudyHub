@@ -1,16 +1,17 @@
 export const COLORS = {
-  primary: "#4F46E5",
-  secondary: "#7C3AED",
+  primary: "#5B5FEF",
+  secondary: "#8B5CF6",
 
   background: "#F8FAFC",
+  card: "#FFFFFF",
 
-  white: "#FFFFFF",
+  text: "#111827",
+  subtitle: "#6B7280",
 
-  black: "#111827",
-
-  gray: "#6B7280",
+  border: "#E5E7EB",
 
   success: "#22C55E",
-
   danger: "#EF4444",
+
+  white: "#FFFFFF",
 };

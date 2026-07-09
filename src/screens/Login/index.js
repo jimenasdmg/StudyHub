@@ -1,18 +1,39 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
-import { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { AntDesign } from "@expo/vector-icons";
+
 import Logo from "../../components/Logo";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
-import { COLORS } from "../../constants/theme";
+
+import styles from "./styles";
+import useLoginController from "./controller";
 
 export default function Login({ navigation }) {
-  const [showPassword, setShowPassword] = useState(false);
+  const {
+    email,
+    setEmail,
+    password,
+    setPassword,
+    showPassword,
+    toggleShowPassword,
+    loading,
+    handleLogin,
+    handleGoogleSignIn,
+    goToForgotPassword,
+    goToRegister,
+  } = useLoginController(navigation);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       {/* Encabezado */}
       <LinearGradient
         colors={["#5B5FEF", "#7C3AED"]}
@@ -26,33 +47,44 @@ export default function Login({ navigation }) {
         <Text style={styles.slogan}>Organiza tu aprendizaje</Text>
       </LinearGradient>
 
-      <SafeAreaView style={{ flex: 1 }}>
-        <KeyboardAvoidingView
-          style={{ flex: 1 }}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 24}
+      >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
-          <ScrollView
-            contentContainerStyle={styles.content}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-          >
             <Text style={styles.title}>¡Bienvenido de nuevo!</Text>
 
             <Text style={styles.subtitle}>
               Tu espacio para aprender empieza aquí.
             </Text>
 
-            <Input icon="mail-outline" placeholder="Correo electrónico" />
+            <Input
+              icon="mail-outline"
+              placeholder="Correo electrónico"
+              value={email}
+              onChangeText={setEmail}
+            />
 
             <Input
               icon="lock-closed-outline"
               placeholder="Contraseña"
+              value={password}
+              onChangeText={setPassword}
               secureTextEntry
               showPassword={showPassword}
-              onToggleSecure={() => setShowPassword((s) => !s)}
+              onToggleSecure={toggleShowPassword}
             />
 
-            <Button title="Iniciar sesión" onPress={() => navigation.navigate("Home")} />
+            <Button
+              title={loading ? "Ingresando..." : "Iniciar sesión"}
+              onPress={handleLogin}
+              disabled={loading}
+            />
 
             <View style={styles.dividerRow}>
               <View style={styles.line} />
@@ -60,138 +92,26 @@ export default function Login({ navigation }) {
               <View style={styles.line} />
             </View>
 
-            <TouchableOpacity style={styles.google}>
-              <AntDesign name="google" size={22} color="#EA4335" />
-              <Text style={styles.googleText}>Continuar con Google</Text>
-            </TouchableOpacity>
+            {Platform.OS === "android" && (
+              <TouchableOpacity style={styles.google} onPress={handleGoogleSignIn}>
+                <AntDesign name="google" size={22} color="#EA4335" />
+                <Text style={styles.googleText}>Continuar con Google</Text>
+              </TouchableOpacity>
+            )}
 
-            <TouchableOpacity onPress={() => navigation.navigate("ForgotPassword")}>
+            <TouchableOpacity onPress={goToForgotPassword}>
               <Text style={styles.link}>¿Olvidaste tu contraseña?</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => navigation.navigate("Register")}>
+            <TouchableOpacity onPress={goToRegister}>
               <Text style={styles.registerRow}>
                 <Text style={styles.registerText}>¿No tienes una cuenta? </Text>
                 <Text style={styles.registerLink}>Registrarse</Text>
               </Text>
             </TouchableOpacity>
 
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-
-  header: {
-    backgroundColor: COLORS.primary,
-    height: 185,
-    borderBottomLeftRadius: 55,
-    borderBottomRightRadius: 55,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  appName: {
-    color: COLORS.white,
-    fontSize: 32,
-    fontWeight: "700",
-    marginTop: 10,
-  },
-
-  content: {
-    flex: 1,
-    paddingHorizontal: 25,
-    paddingTop: 35,
-  },
-
-  title: {
-    fontSize: 28,
-    fontWeight: "700",
-    color: COLORS.text,
-  },
-
-  subtitle: {
-    color: COLORS.subtitle,
-    marginTop: 5,
-    marginBottom: 20,
-    fontSize: 15,
-  },
-
-  google: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    height: 55,
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    marginTop: 18,
-    backgroundColor: "white",
-  },
-
-  googleText: {
-    marginLeft: 12,
-    fontWeight: "600",
-    fontSize: 16,
-    color: COLORS.text,
-  },
-
-  link: {
-    textAlign: "center",
-    color: COLORS.primary,
-    marginTop: 25,
-    fontWeight: "600",
-  },
-
-  register: {
-    textAlign: "center",
-    marginTop: 18,
-    fontWeight: "700",
-    color: COLORS.secondary,
-  },
-  slogan: {
-    color: COLORS.white,
-    opacity: 0.85,
-    marginTop: 10,
-    fontSize: 13,
-  },
-
-  dividerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 20,
-    width: "100%",
-  },
-
-  line: {
-    height: 1,
-    backgroundColor: COLORS.border,
-    flex: 1,
-  },
-
-  or: {
-    marginHorizontal: 12,
-    color: COLORS.subtitle,
-  },
-
-  registerRow: {
-    textAlign: "center",
-    marginTop: 18,
-  },
-
-  registerText: {
-    color: COLORS.subtitle,
-  },
-
-  registerLink: {
-    color: COLORS.primary,
-    fontWeight: "700",
-  },
-});
