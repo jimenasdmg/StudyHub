@@ -1,45 +1,61 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import homeService from "../../services/firebase/homeService";
 
 export default function useHomeController(navigation) {
-  const userName = "Jimena";
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [dashboard, setDashboard] = useState({});
+  const unsubRef = useRef(null);
 
   const onPressAvatar = () => navigation.navigate("Perfil");
-
   const goToScreen = (name) => navigation.navigate(name);
 
   const quickAccess = useMemo(
     () => [
       { key: "materias", title: "Mis materias", icon: ["material", "book-open-variant"], screen: "Notas" },
       { key: "tareas", title: "Tareas", icon: ["ion", "checkbox"], screen: "Tareas" },
-      { key: "notas", title: "Notas", icon: ["ion", "document-text"], screen: "Notas" },
       { key: "calendario", title: "Calendario", icon: ["ion", "calendar"], screen: "Calendario" },
+      { key: "perfil", title: "Perfil", icon: ["ion", "person"], screen: "Perfil" },
     ],
     []
   );
 
-  const progressItems = useMemo(
-    () => [
-      { id: "p1", subject: "Matemáticas", progress: 0.63 },
-      { id: "p2", subject: "Física", progress: 0.32 },
-    ],
-    []
-  );
+  useEffect(() => {
+    setLoading(true);
+    setError(null);
 
-  const tasks = useMemo(
-    () => [
-      { id: "t1", name: "Resolver problema integrales", date: "Hoy 18:00", priority: "Alta", color: "#F97316" },
-      { id: "t2", name: "Leer capítulo 3: Termodinámica", date: "Mañana", priority: "Media", color: "#F59E0B" },
-      { id: "t3", name: "Preparar resumen Historia", date: "Vie", priority: "Baja", color: "#10B981" },
-    ],
-    []
-  );
+    try {
+      unsubRef.current = homeService.subscribeHome(
+        (payload) => {
+          setDashboard(payload || {});
+          setLoading(false);
+        },
+        (err) => {
+          console.log("[Home] realtime error:", err);
+          setError(err);
+          setLoading(false);
+        }
+      );
+    } catch (e) {
+      console.log("[Home] subscribe failed:", e);
+      setError(e);
+      setLoading(false);
+    }
+
+    return () => {
+      if (unsubRef.current) unsubRef.current();
+    };
+  }, []);
+
+  const userName = dashboard.user?.name || dashboard.user?.displayName || null;
 
   return {
     userName,
     onPressAvatar,
     quickAccess,
-    progressItems,
-    tasks,
+    loading,
+    error,
+    dashboard,
     goToScreen,
   };
 }

@@ -92,10 +92,15 @@ export default function Login({ navigation }) {
               <View style={styles.line} />
             </View>
 
-            {Platform.OS === "android" && (
+            {Platform.OS === "android" ? (
               <TouchableOpacity style={styles.google} onPress={handleGoogleSignIn}>
                 <AntDesign name="google" size={22} color="#EA4335" />
                 <Text style={styles.googleText}>Continuar con Google</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity style={[styles.google, { opacity: 0.7 }]} disabled>
+                <AntDesign name="google" size={22} color="#EA4335" />
+                <Text style={styles.googleText}>Próximamente disponible en iOS</Text>
               </TouchableOpacity>
             )}
 

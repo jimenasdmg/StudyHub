@@ -1,5 +1,6 @@
 {
   "expo": {
+    "owner": "jimena_dmg",
     "name": "StudyHub",
     "slug": "studyhub",
     "scheme": "studyhub",
@@ -15,7 +16,11 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.studyhub.app"
+      "bundleIdentifier": "com.studyhub.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.studyhub.app",
@@ -31,8 +36,7 @@
     },
     "plugins": [
       "expo-font",
-      "expo-web-browser",
-      "@react-native-google-signin/google-signin"
+      "expo-web-browser"
     ],
     "extra": {
       "eas": {
