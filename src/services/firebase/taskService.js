@@ -1,4 +1,15 @@
-import { collection, doc, setDoc, query, orderBy, updateDoc, deleteDoc, serverTimestamp, onSnapshot, getDoc } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  setDoc,
+  query,
+  orderBy,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp,
+  onSnapshot,
+  getDoc,
+} from "firebase/firestore";
 import { db, auth } from "./firebaseConfig";
 
 function ensureAuth() {
@@ -61,7 +72,7 @@ export function subscribeTasks(onNext, onError) {
     },
     (err) => {
       if (onError) onError(err);
-    }
+    },
   );
 
   return unsub;

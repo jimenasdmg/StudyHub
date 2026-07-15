@@ -7,8 +7,16 @@ export default function Logo({ size = 110, icon = false }) {
 
   useEffect(() => {
     Animated.sequence([
-      Animated.timing(scale, { toValue: 1.02, duration: 180, useNativeDriver: true }),
-      Animated.timing(scale, { toValue: 1.0, duration: 220, useNativeDriver: true }),
+      Animated.timing(scale, {
+        toValue: 1.02,
+        duration: 180,
+        useNativeDriver: true,
+      }),
+      Animated.timing(scale, {
+        toValue: 1.0,
+        duration: 220,
+        useNativeDriver: true,
+      }),
     ]).start();
   }, [scale]);
 
@@ -16,7 +24,12 @@ export default function Logo({ size = 110, icon = false }) {
     <Animated.Image
       source={icon ? IMAGES.icon : IMAGES.logo}
       resizeMode="contain"
-      style={{ width: size, height: size, alignSelf: "center", transform: [{ scale }] }}
+      style={{
+        width: size,
+        height: size,
+        alignSelf: "center",
+        transform: [{ scale }],
+      }}
     />
   );
 }

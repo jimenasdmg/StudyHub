@@ -1,7 +1,43 @@
 import { useEffect, useState, useRef, useMemo } from "react";
-import { Alert } from "react-native";
 import * as taskService from "../../services/firebase/taskService";
 import * as subjectService from "../../services/firebase/subjectService";
+
+function getCreatedAtDate(task) {
+  if (!task.createdAt) {
+    return new Date(0);
+  }
+
+  return new Date(
+    task.createdAt.seconds ? task.createdAt.seconds * 1000 : task.createdAt,
+  );
+}
+
+function compareTasksByDate(firstTask, secondTask) {
+  const firstDueDate = firstTask.dueDate
+    ? new Date(String(firstTask.dueDate))
+    : null;
+
+  const secondDueDate = secondTask.dueDate
+    ? new Date(String(secondTask.dueDate))
+    : null;
+
+  if (firstDueDate && secondDueDate) {
+    return firstDueDate - secondDueDate;
+  }
+
+  if (firstDueDate && !secondDueDate) {
+    return -1;
+  }
+
+  if (!firstDueDate && secondDueDate) {
+    return 1;
+  }
+
+  const firstCreatedAt = getCreatedAtDate(firstTask);
+  const secondCreatedAt = getCreatedAtDate(secondTask);
+
+  return firstCreatedAt - secondCreatedAt;
+}
 
 export default function useCalendarController() {
   const [tasks, setTasks] = useState([]);
@@ -9,12 +45,12 @@ export default function useCalendarController() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [filterStatus, setFilterStatus] = useState("all"); 
+  const [filterStatus, setFilterStatus] = useState("all");
   const [filterSubject, setFilterSubject] = useState(null);
   const [search, setSearch] = useState("");
 
   const tasksUnsub = useRef(null);
-  const subsUnsub = useRef(null);
+  const subjectsUnsub = useRef(null);
 
   useEffect(() => {
     setLoading(true);
@@ -29,44 +65,61 @@ export default function useCalendarController() {
         console.log("[Calendar] tasks error:", err);
         setError(err);
         setLoading(false);
-      }
+      },
     );
 
-    subsUnsub.current = subjectService.subscribeSubjects(
-      (items) => setSubjects(items || []),
-      (err) => console.log("[Calendar] subjects error:", err)
+    subjectsUnsub.current = subjectService.subscribeSubjects(
+      (items) => {
+        setSubjects(items || []);
+      },
+      (err) => {
+        console.log("[Calendar] subjects error:", err);
+      },
     );
 
     return () => {
-      if (tasksUnsub.current) tasksUnsub.current();
-      if (subsUnsub.current) subsUnsub.current();
+      if (tasksUnsub.current) {
+        tasksUnsub.current();
+      }
+
+      if (subjectsUnsub.current) {
+        subjectsUnsub.current();
+      }
     };
   }, []);
 
   const filtered = useMemo(() => {
     return tasks
-      .filter((t) => {
-        if (filterStatus === "pending" && t.completed) return false;
-        if (filterStatus === "completed" && !t.completed) return false;
-        if (filterSubject && t.subjectId !== filterSubject) return false;
-        if (search && search.trim()) {
-          const s = search.trim().toLowerCase();
-          const inTitle = (t.title || t.name || "").toLowerCase().includes(s);
-          const inSubject = (t.subjectName || "").toLowerCase().includes(s);
-          return inTitle || inSubject;
+      .filter((task) => {
+        if (filterStatus === "pending" && task.completed) {
+          return false;
         }
+
+        if (filterStatus === "completed" && !task.completed) {
+          return false;
+        }
+
+        if (filterSubject && task.subjectId !== filterSubject) {
+          return false;
+        }
+
+        if (search.trim()) {
+          const searchText = search.trim().toLowerCase();
+
+          const matchesTitle = (task.title || task.name || "")
+            .toLowerCase()
+            .includes(searchText);
+
+          const matchesSubject = (task.subjectName || "")
+            .toLowerCase()
+            .includes(searchText);
+
+          return matchesTitle || matchesSubject;
+        }
+
         return true;
       })
-      .sort((a, b) => {
-        const pa = a.dueDate ? new Date(String(a.dueDate)) : null;
-        const pb = b.dueDate ? new Date(String(b.dueDate)) : null;
-        if (pa && pb) return pa - pb;
-        if (pa && !pb) return -1;
-        if (!pa && pb) return 1;
-        const ca = a.createdAt ? new Date(a.createdAt.seconds ? a.createdAt.seconds * 1000 : a.createdAt) : new Date(0);
-        const cb = b.createdAt ? new Date(b.createdAt.seconds ? b.createdAt.seconds * 1000 : b.createdAt) : new Date(0);
-        return ca - cb;
-      });
+      .sort(compareTasksByDate);
   }, [tasks, filterStatus, filterSubject, search]);
 
   return {

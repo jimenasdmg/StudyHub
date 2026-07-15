@@ -1,6 +1,10 @@
 import React from "react";
 import { TouchableOpacity, View, Text } from "react-native";
-import { MaterialCommunityIcons, Ionicons, AntDesign } from "@expo/vector-icons";
+import {
+  MaterialCommunityIcons,
+  Ionicons,
+  AntDesign,
+} from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { COLORS } from "../../../constants/colors";
 import { SPACING } from "../../../constants/spacing";
@@ -35,22 +39,37 @@ export default function QuickAccessCard({ title, icon = [], onPress }) {
         justifyContent: "space-between",
       }}
     >
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <LinearGradient
           colors={[COLORS.primary, COLORS.secondary]}
-          style={{ width: 46, height: 46, borderRadius: 12, alignItems: "center", justifyContent: "center" }}
+          style={{
+            width: 46,
+            height: 46,
+            borderRadius: 12,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           {renderIcon("white")}
         </LinearGradient>
-
       </View>
 
-      <Text style={{
-        marginTop: SPACING.sm,
-        color: COLORS.text,
-        fontSize: TYPOGRAPHY.fontSizes.md,
-        fontWeight: TYPOGRAPHY.fontWeights.medium,
-      }}>{title}</Text>
+      <Text
+        style={{
+          marginTop: SPACING.sm,
+          color: COLORS.text,
+          fontSize: TYPOGRAPHY.fontSizes.md,
+          fontWeight: TYPOGRAPHY.fontWeights.medium,
+        }}
+      >
+        {title}
+      </Text>
     </TouchableOpacity>
   );
 }

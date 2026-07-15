@@ -1,4 +1,16 @@
-import { collection, doc, setDoc, query, orderBy, updateDoc, deleteDoc, serverTimestamp, onSnapshot, getDocs, where } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  setDoc,
+  query,
+  orderBy,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp,
+  onSnapshot,
+  getDocs,
+  where,
+} from "firebase/firestore";
 import { db, auth } from "./firebaseConfig";
 
 function ensureAuth() {
@@ -14,19 +26,26 @@ export async function createSubject(subject) {
   const allowedColors = ["blue", "green", "purple"];
   const color = allowedColors.includes(subject.color) ? subject.color : "blue";
 
-  const colRefCheck = collection(db, "users", uid, "subjects");
-  const snapshotCheck = await getDocs(colRefCheck);
   const nameLower = (subject.name || "").trim().toLowerCase();
+
   if (nameLower) {
-    const exists = snapshotCheck.docs.some((d) => (d.data().name || "").trim().toLowerCase() === nameLower);
-    if (exists) {
+    const q = query(
+      collection(db, "users", uid, "subjects"),
+      where("nameLower", "==", nameLower),
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (!snapshot.empty) {
       const err = new Error("Ya existe una materia con ese nombre.");
       err.code = "duplicate-name";
       throw err;
     }
   }
+
   const payload = {
     name: subject.name || "",
+    nameLower,
     teacher: subject.teacher || "",
     color,
     semester: subject.semester || "",
@@ -48,12 +67,15 @@ export function subscribeSubjects(onNext, onError) {
   const unsub = onSnapshot(
     q,
     (snapshot) => {
-      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const items = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data(),
+      }));
       onNext(items);
     },
     (err) => {
       if (onError) onError(err);
-    }
+    },
   );
 
   return unsub;
@@ -65,13 +87,24 @@ export async function updateSubject(subjectId, updates) {
   const ref = doc(db, "users", uid, "subjects", subjectId);
 
   const allowedColors = ["blue", "green", "purple"];
-  const color = allowedColors.includes(updates.color) ? updates.color : updates.color || "blue";
+  const color = allowedColors.includes(updates.color)
+    ? updates.color
+    : updates.color || "blue";
+
+  let nameLower;
 
   if (updates.name) {
-    const nameLower = updates.name.trim().toLowerCase();
-    const colRefCheck = collection(db, "users", uid, "subjects");
-    const snapshotCheck = await getDocs(colRefCheck);
-    const exists = snapshotCheck.docs.some((d) => d.id !== subjectId && (d.data().name || "").trim().toLowerCase() === nameLower);
+    nameLower = updates.name.trim().toLowerCase();
+
+    const q = query(
+      collection(db, "users", uid, "subjects"),
+      where("nameLower", "==", nameLower),
+    );
+
+    const snapshot = await getDocs(q);
+
+    const exists = snapshot.docs.some((d) => d.id !== subjectId);
+
     if (exists) {
       const err = new Error("Ya existe una materia con ese nombre.");
       err.code = "duplicate-name";
@@ -81,6 +114,7 @@ export async function updateSubject(subjectId, updates) {
 
   await updateDoc(ref, {
     ...updates,
+    ...(nameLower && { nameLower }),
     color,
     updatedAt: serverTimestamp(),
   });
@@ -91,7 +125,6 @@ export async function updateSubject(subjectId, updates) {
 export async function deleteSubject(subjectId, options = { force: false }) {
   const uid = ensureAuth();
 
-  // check related tasks
   const tasksCol = collection(db, "users", uid, "tasks");
   const q = query(tasksCol, where("subjectId", "==", subjectId));
   const snapshot = await getDocs(q);

@@ -1,5 +1,5 @@
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import { configureGoogle } from './googleService.android';
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { configureGoogle } from "./googleService.android";
 
 export async function signIn() {
   try {
@@ -13,7 +13,7 @@ export async function signIn() {
         await GoogleSignin.signOut();
       }
     } catch (e) {
-      console.log('[GoogleSignIn][android] clear previous session error:', e);
+      console.log("[GoogleSignIn][android] clear previous session error:", e);
     }
 
     const userInfo = await GoogleSignin.signIn();
@@ -21,7 +21,7 @@ export async function signIn() {
 
     return tokens.idToken || userInfo.idToken;
   } catch (error) {
-    console.log('[GoogleSignIn][android] error:', error);
+    console.log("[GoogleSignIn][android] error:", error);
     throw error;
   }
 }

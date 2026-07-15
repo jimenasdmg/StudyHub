@@ -16,16 +16,22 @@ export default function useNotesController() {
     const unsub = subjectService.subscribeSubjects(
       (items) => {
         const counts = tasksCountRef.current || {};
-        const merged = (items || []).map((s) => ({ ...s, tasksCount: counts[s.id] || 0 }));
+        const merged = (items || []).map((s) => ({
+          ...s,
+          tasksCount: counts[s.id] || 0,
+        }));
         setSubjects(merged);
         subjectsRef.current = merged;
         setLoading(false);
       },
       (err) => {
         console.log("[Subjects] realtime error:", err);
-        Alert.alert("Error", "No se pudieron cargar las materias en tiempo real.");
+        Alert.alert(
+          "Error",
+          "No se pudieron cargar las materias en tiempo real.",
+        );
         setLoading(false);
-      }
+      },
     );
 
     const tasksUnsub = taskService.subscribeTasks(
@@ -38,10 +44,13 @@ export default function useNotesController() {
         tasksCountRef.current = map;
 
         const latestSubjects = subjectsRef.current || [];
-        const merged = latestSubjects.map((s) => ({ ...s, tasksCount: map[s.id] || 0 }));
+        const merged = latestSubjects.map((s) => ({
+          ...s,
+          tasksCount: map[s.id] || 0,
+        }));
         setSubjects(merged);
       },
-      (err) => console.log("[Subjects] tasks realtime error:", err)
+      (err) => console.log("[Subjects] tasks realtime error:", err),
     );
 
     unsubRef.current = () => {
@@ -113,7 +122,7 @@ export default function useNotesController() {
                 }
               },
             },
-          ]
+          ],
         );
       } else {
         Alert.alert("Error", "No se pudo eliminar la materia.");

@@ -1,5 +1,5 @@
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import { WEB_CLIENT_ID } from './googleAuth';
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { WEB_CLIENT_ID } from "./googleAuth";
 
 export function configureGoogle() {
   try {
@@ -8,7 +8,7 @@ export function configureGoogle() {
       offlineAccess: true,
     });
   } catch (error) {
-    console.log('[GoogleService][configure] error:', error);
+    console.log("[GoogleService][configure] error:", error);
   }
 }
 

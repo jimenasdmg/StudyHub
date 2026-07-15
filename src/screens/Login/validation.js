@@ -1,5 +1,10 @@
 export function validateLoginFields(email, password) {
-  if (!email || !email.toString().trim() || !password || !password.toString().trim()) {
+  if (
+    !email ||
+    !email.toString().trim() ||
+    !password ||
+    !password.toString().trim()
+  ) {
     return {
       valid: false,
       title: "Campos incompletos",

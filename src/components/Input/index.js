@@ -15,7 +15,8 @@ export default function Input({
   const [focused, setFocused] = useState(false);
   const [internalVisible, setInternalVisible] = useState(false);
 
-  const isVisible = typeof showPassword === "boolean" ? showPassword : internalVisible;
+  const isVisible =
+    typeof showPassword === "boolean" ? showPassword : internalVisible;
 
   const handleToggle = () => {
     if (onToggleSecure) return onToggleSecure();
@@ -30,7 +31,11 @@ export default function Input({
       ]}
     >
       {icon ? (
-        <Ionicons name={icon} size={20} color={focused ? COLORS.primary : COLORS.subtitle} />
+        <Ionicons
+          name={icon}
+          size={20}
+          color={focused ? COLORS.primary : COLORS.subtitle}
+        />
       ) : null}
 
       <TextInput

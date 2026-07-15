@@ -21,7 +21,7 @@ export default function useProfileController(navigation) {
         (err) => {
           console.log("[Profile] subscribe error:", err);
           setLoading(false);
-        }
+        },
       );
     } catch (e) {
       console.log("[Profile] subscribe failed:", e);
@@ -34,24 +34,20 @@ export default function useProfileController(navigation) {
   }, []);
 
   const handleLogout = () => {
-    Alert.alert(
-      "Cerrar sesión",
-      "¿Deseas cerrar tu sesión?",
-      [
-        {
-          text: "Cancelar",
-          style: "cancel",
+    Alert.alert("Cerrar sesión", "¿Deseas cerrar tu sesión?", [
+      {
+        text: "Cancelar",
+        style: "cancel",
+      },
+      {
+        text: "Cerrar sesión",
+        style: "destructive",
+        onPress: async () => {
+          await logoutUser();
+          navigation.replace("Login");
         },
-        {
-          text: "Cerrar sesión",
-          style: "destructive",
-          onPress: async () => {
-            await logoutUser();
-            navigation.replace("Login");
-          },
-        },
-      ]
-    );
+      },
+    ]);
   };
 
   const saveProfile = async (updates) => {

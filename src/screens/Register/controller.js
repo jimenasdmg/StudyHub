@@ -2,9 +2,17 @@ import { useState } from "react";
 import { Alert } from "react-native";
 
 import { registerUser } from "../../services/firebase/authService";
-import { createUserProfile, testFirestore } from "../../services/firebase/userService";
+import {
+  createUserProfile,
+  testFirestore,
+} from "../../services/firebase/userService";
 
-import { validateName, validateEmail, validatePassword, validateConfirmPassword } from "./validation";
+import {
+  validateName,
+  validateEmail,
+  validatePassword,
+  validateConfirmPassword,
+} from "./validation";
 
 export default function useRegisterController(navigation) {
   const [name, setName] = useState("");
@@ -15,21 +23,27 @@ export default function useRegisterController(navigation) {
 
   const handleRegister = async () => {
     const nameCheck = validateName(name);
-    if (!nameCheck.valid) return Alert.alert(nameCheck.title, nameCheck.message);
+    if (!nameCheck.valid)
+      return Alert.alert(nameCheck.title, nameCheck.message);
 
     const emailCheck = validateEmail(email);
-    if (!emailCheck.valid) return Alert.alert(emailCheck.title, emailCheck.message);
+    if (!emailCheck.valid)
+      return Alert.alert(emailCheck.title, emailCheck.message);
 
     const pwdCheck = validatePassword(password);
     if (!pwdCheck.valid) return Alert.alert(pwdCheck.title, pwdCheck.message);
 
     const confirmCheck = validateConfirmPassword(password, confirmPassword);
-    if (!confirmCheck.valid) return Alert.alert(confirmCheck.title, confirmCheck.message);
+    if (!confirmCheck.valid)
+      return Alert.alert(confirmCheck.title, confirmCheck.message);
 
     try {
       setLoading(true);
       await testFirestore();
-      const userCredential = await registerUser(email.trim().toLowerCase(), password);
+      const userCredential = await registerUser(
+        email.trim().toLowerCase(),
+        password,
+      );
       await createUserProfile(userCredential.user.uid, {
         name: name.trim(),
         email: email.trim().toLowerCase(),
@@ -43,16 +57,12 @@ export default function useRegisterController(navigation) {
       setPassword("");
       setConfirmPassword("");
 
-      Alert.alert(
-        "¡Cuenta creada!",
-        "Tu cuenta se creó correctamente.",
-        [
-          {
-            text: "Iniciar sesión",
-            onPress: () => navigation.replace("Main"),
-          },
-        ]
-      );
+      Alert.alert("¡Cuenta creada!", "Tu cuenta se creó correctamente.", [
+        {
+          text: "Iniciar sesión",
+          onPress: () => navigation.replace("Main"),
+        },
+      ]);
     } catch (error) {
       switch (error.code) {
         case "auth/email-already-in-use":
@@ -65,7 +75,10 @@ export default function useRegisterController(navigation) {
           Alert.alert("Contraseña débil", "Debe tener al menos 6 caracteres.");
           break;
         case "auth/too-many-requests":
-          Alert.alert("Demasiados intentos", "Demasiados intentos. Intenta nuevamente en unos minutos.");
+          Alert.alert(
+            "Demasiados intentos",
+            "Demasiados intentos. Intenta nuevamente en unos minutos.",
+          );
           break;
         default:
           console.log("Firebase Error:", error);

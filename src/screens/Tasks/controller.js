@@ -20,14 +20,17 @@ export default function useTasksController() {
       },
       (err) => {
         console.log("[Tasks] realtime error:", err);
-        Alert.alert("Error", "No se pudieron cargar las tareas en tiempo real.");
+        Alert.alert(
+          "Error",
+          "No se pudieron cargar las tareas en tiempo real.",
+        );
         setLoading(false);
-      }
+      },
     );
 
     subsUnsub.current = subjectService.subscribeSubjects(
       (items) => setSubjects(items || []),
-      (err) => console.log("[Tasks] subjects realtime error:", err)
+      (err) => console.log("[Tasks] subjects realtime error:", err),
     );
 
     return () => {

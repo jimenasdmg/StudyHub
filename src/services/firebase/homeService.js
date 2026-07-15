@@ -1,4 +1,10 @@
-import { doc, collection, query, orderBy, onSnapshot } from "firebase/firestore";
+import {
+  doc,
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+} from "firebase/firestore";
 import { db, auth } from "./firebaseConfig";
 
 function ensureAuth() {
@@ -47,7 +53,9 @@ export function subscribeHome(onNext, onError) {
       let nextSubject = null;
       if (latestSubjects.length === 0) nextSubject = null;
       else {
-        const withSchedule = latestSubjects.find((s) => s.schedule && String(s.schedule).trim().length > 0);
+        const withSchedule = latestSubjects.find(
+          (s) => s.schedule && String(s.schedule).trim().length > 0,
+        );
         nextSubject = withSchedule || latestSubjects[0];
       }
 
@@ -75,7 +83,7 @@ export function subscribeHome(onNext, onError) {
       latestUser = snap.exists() ? snap.data() : null;
       emit();
     },
-    (err) => onError && onError(err)
+    (err) => onError && onError(err),
   );
 
   const unsubSubjects = onSnapshot(
@@ -84,7 +92,7 @@ export function subscribeHome(onNext, onError) {
       latestSubjects = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       emit();
     },
-    (err) => onError && onError(err)
+    (err) => onError && onError(err),
   );
 
   const unsubTasks = onSnapshot(
@@ -93,7 +101,7 @@ export function subscribeHome(onNext, onError) {
       latestTasks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       emit();
     },
-    (err) => onError && onError(err)
+    (err) => onError && onError(err),
   );
 
   return () => {

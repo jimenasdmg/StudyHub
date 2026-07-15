@@ -29,10 +29,16 @@ export default function useLoginController(navigation) {
           Alert.alert("Correo inválido", "Ingresa un correo válido.");
           break;
         case "auth/wrong-password":
-          Alert.alert("Credenciales inválidas", "Correo o contraseña incorrectos.");
+          Alert.alert(
+            "Credenciales inválidas",
+            "Correo o contraseña incorrectos.",
+          );
           break;
         case "auth/user-not-found":
-          Alert.alert("Usuario no encontrado", "No existe una cuenta con ese correo.");
+          Alert.alert(
+            "Usuario no encontrado",
+            "No existe una cuenta con ese correo.",
+          );
           break;
         default:
           console.log("Login error:", error);

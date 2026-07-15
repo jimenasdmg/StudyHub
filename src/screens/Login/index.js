@@ -57,64 +57,71 @@ export default function Login({ navigation }) {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-            <Text style={styles.title}>¡Bienvenido de nuevo!</Text>
+          <Text style={styles.title}>¡Bienvenido de nuevo!</Text>
 
-            <Text style={styles.subtitle}>
-              Tu espacio para aprender empieza aquí.
-            </Text>
+          <Text style={styles.subtitle}>
+            Tu espacio para aprender empieza aquí.
+          </Text>
 
-            <Input
-              icon="mail-outline"
-              placeholder="Correo electrónico"
-              value={email}
-              onChangeText={setEmail}
-            />
+          <Input
+            icon="mail-outline"
+            placeholder="Correo electrónico"
+            value={email}
+            onChangeText={setEmail}
+          />
 
-            <Input
-              icon="lock-closed-outline"
-              placeholder="Contraseña"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              showPassword={showPassword}
-              onToggleSecure={toggleShowPassword}
-            />
+          <Input
+            icon="lock-closed-outline"
+            placeholder="Contraseña"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            showPassword={showPassword}
+            onToggleSecure={toggleShowPassword}
+          />
 
-            <Button
-              title={loading ? "Ingresando..." : "Iniciar sesión"}
-              onPress={handleLogin}
-              disabled={loading}
-            />
+          <Button
+            title={loading ? "Ingresando..." : "Iniciar sesión"}
+            onPress={handleLogin}
+            disabled={loading}
+          />
 
-            <View style={styles.dividerRow}>
-              <View style={styles.line} />
-              <Text style={styles.or}>o</Text>
-              <View style={styles.line} />
-            </View>
+          <View style={styles.dividerRow}>
+            <View style={styles.line} />
+            <Text style={styles.or}>o</Text>
+            <View style={styles.line} />
+          </View>
 
-            {Platform.OS === "android" ? (
-              <TouchableOpacity style={styles.google} onPress={handleGoogleSignIn}>
-                <AntDesign name="google" size={22} color="#EA4335" />
-                <Text style={styles.googleText}>Continuar con Google</Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity style={[styles.google, { opacity: 0.7 }]} disabled>
-                <AntDesign name="google" size={22} color="#EA4335" />
-                <Text style={styles.googleText}>Próximamente disponible en iOS</Text>
-              </TouchableOpacity>
-            )}
-
-            <TouchableOpacity onPress={goToForgotPassword}>
-              <Text style={styles.link}>¿Olvidaste tu contraseña?</Text>
+          {Platform.OS === "android" ? (
+            <TouchableOpacity
+              style={styles.google}
+              onPress={handleGoogleSignIn}
+            >
+              <AntDesign name="google" size={22} color="#EA4335" />
+              <Text style={styles.googleText}>Continuar con Google</Text>
             </TouchableOpacity>
-
-            <TouchableOpacity onPress={goToRegister}>
-              <Text style={styles.registerRow}>
-                <Text style={styles.registerText}>¿No tienes una cuenta? </Text>
-                <Text style={styles.registerLink}>Registrarse</Text>
+          ) : (
+            <TouchableOpacity
+              style={[styles.google, { opacity: 0.7 }]}
+              disabled
+            >
+              <AntDesign name="google" size={22} color="#EA4335" />
+              <Text style={styles.googleText}>
+                Próximamente disponible en iOS
               </Text>
             </TouchableOpacity>
+          )}
 
+          <TouchableOpacity onPress={goToForgotPassword}>
+            <Text style={styles.link}>¿Olvidaste tu contraseña?</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={goToRegister}>
+            <Text style={styles.registerRow}>
+              <Text style={styles.registerText}>¿No tienes una cuenta? </Text>
+              <Text style={styles.registerLink}>Registrarse</Text>
+            </Text>
+          </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

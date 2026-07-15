@@ -21,7 +21,9 @@ export const logoutUser = async () => {
   try {
     if (Platform.OS === "android") {
       try {
-        const { GoogleSignin } = require("@react-native-google-signin/google-signin");
+        const {
+          GoogleSignin,
+        } = require("@react-native-google-signin/google-signin");
 
         const hasPrev = await GoogleSignin.hasPreviousSignIn();
 

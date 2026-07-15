@@ -12,12 +12,32 @@ export default function useHomeController(navigation) {
 
   const quickAccess = useMemo(
     () => [
-      { key: "materias", title: "Mis materias", icon: ["material", "book-open-variant"], screen: "Notas" },
-      { key: "tareas", title: "Tareas", icon: ["ion", "checkbox"], screen: "Tareas" },
-      { key: "calendario", title: "Calendario", icon: ["ion", "calendar"], screen: "Calendario" },
-      { key: "perfil", title: "Perfil", icon: ["ion", "person"], screen: "Perfil" },
+      {
+        key: "materias",
+        title: "Mis materias",
+        icon: ["material", "book-open-variant"],
+        screen: "Notas",
+      },
+      {
+        key: "tareas",
+        title: "Tareas",
+        icon: ["ion", "checkbox"],
+        screen: "Tareas",
+      },
+      {
+        key: "calendario",
+        title: "Calendario",
+        icon: ["ion", "calendar"],
+        screen: "Calendario",
+      },
+      {
+        key: "perfil",
+        title: "Perfil",
+        icon: ["ion", "person"],
+        screen: "Perfil",
+      },
     ],
-    []
+    [],
   );
 
   useEffect(() => {
@@ -34,7 +54,7 @@ export default function useHomeController(navigation) {
           console.log("[Home] realtime error:", err);
           setError(err);
           setLoading(false);
-        }
+        },
       );
     } catch (e) {
       console.log("[Home] subscribe failed:", e);

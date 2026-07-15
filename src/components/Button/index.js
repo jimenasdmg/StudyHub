@@ -9,7 +9,9 @@ export default function Button({ title, onPress, disabled = false }) {
       onPress={onPress}
       disabled={disabled}
     >
-      <Text style={[styles.text, disabled && styles.textDisabled]}>{title}</Text>
+      <Text style={[styles.text, disabled && styles.textDisabled]}>
+        {title}
+      </Text>
     </TouchableOpacity>
   );
 }

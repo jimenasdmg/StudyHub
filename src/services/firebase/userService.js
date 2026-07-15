@@ -30,7 +30,6 @@ export const createUserProfile = async (uid, userData) => {
     });
 
     console.log("Usuario creado correctamente.");
-
   } catch (e) {
     console.log("ERROR:", e);
   }
@@ -62,7 +61,7 @@ export function subscribeUser(onNext, onError) {
     (snap) => {
       onNext(snap.exists() ? { id: snap.id, ...snap.data() } : null);
     },
-    (err) => onError && onError(err)
+    (err) => onError && onError(err),
   );
 
   return unsub;
