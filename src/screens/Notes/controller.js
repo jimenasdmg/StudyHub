@@ -8,14 +8,17 @@ export default function useNotesController() {
   const [loading, setLoading] = useState(true);
   const unsubRef = useRef(null);
   const subjectsRef = useRef([]);
+  const tasksCountRef = useRef({});
 
   useEffect(() => {
     setLoading(true);
 
     const unsub = subjectService.subscribeSubjects(
       (items) => {
-        setSubjects(items);
-        subjectsRef.current = items;
+        const counts = tasksCountRef.current || {};
+        const merged = (items || []).map((s) => ({ ...s, tasksCount: counts[s.id] || 0 }));
+        setSubjects(merged);
+        subjectsRef.current = merged;
         setLoading(false);
       },
       (err) => {
@@ -32,6 +35,7 @@ export default function useNotesController() {
           if (!t.subjectId) return;
           map[t.subjectId] = (map[t.subjectId] || 0) + 1;
         });
+        tasksCountRef.current = map;
 
         const latestSubjects = subjectsRef.current || [];
         const merged = latestSubjects.map((s) => ({ ...s, tasksCount: map[s.id] || 0 }));

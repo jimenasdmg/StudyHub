@@ -31,11 +31,12 @@ export default function Profile({ navigation }) {
       }
 
       const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, quality: 0.8, allowsEditing: true, aspect: [1, 1] });
-      if (!result.cancelled) {
-        // update immediately in UI and save to Firestore
-        setForm((s) => ({ ...s, photoURL: result.uri }));
-        const res = await saveProfile({ photoURL: result.uri });
-        if (!res.success) Alert.alert("Error", "No se pudo actualizar la foto.");
+       if (!result.canceled) {
+         const uri = result.assets?.[0]?.uri;
+         if (!uri) return;
+         setForm((s) => ({ ...s, photoURL: uri }));
+         const res = await saveProfile({ photoURL: uri });
+         if (!res.success) Alert.alert("Error", "No se pudo actualizar la foto.");
       }
     } catch (e) {
       console.log("[Profile] image error:", e);
