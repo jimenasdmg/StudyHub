@@ -44,9 +44,7 @@ export default function Register({ navigation }) {
 
         <Text style={styles.appName}>StudyHub</Text>
 
-        <Text style={styles.slogan}>
-          Organiza tu aprendizaje
-        </Text>
+        <Text style={styles.slogan}>Organiza tu aprendizaje</Text>
       </LinearGradient>
 
       <KeyboardAvoidingView
@@ -59,42 +57,63 @@ export default function Register({ navigation }) {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-            <Text style={styles.title}>Crear cuenta ✨</Text>
+          <Text style={styles.title}>Crear cuenta ✨</Text>
 
-            <Text style={styles.subtitle}>Completa los datos para comenzar.</Text>
+          <Text style={styles.subtitle}>Completa los datos para comenzar.</Text>
 
-            <Input icon="person-outline" placeholder="Nombre completo" value={name} onChangeText={setName} />
+          <Input
+            icon="person-outline"
+            placeholder="Nombre completo"
+            value={name}
+            onChangeText={setName}
+          />
 
-            <Input icon="mail-outline" placeholder="Correo electrónico" value={email} onChangeText={setEmail} />
+          <Input
+            icon="mail-outline"
+            placeholder="Correo electrónico"
+            value={email}
+            onChangeText={setEmail}
+          />
 
-            <Input icon="lock-closed-outline" placeholder="Contraseña" secureTextEntry value={password} onChangeText={setPassword} />
+          <Input
+            icon="lock-closed-outline"
+            placeholder="Contraseña"
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+          />
 
-            <Input icon="lock-closed-outline" placeholder="Confirmar contraseña" secureTextEntry value={confirmPassword} onChangeText={setConfirmPassword} />
+          <Input
+            icon="lock-closed-outline"
+            placeholder="Confirmar contraseña"
+            secureTextEntry
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+          />
 
-            <Button
-              title={loading ? "Creando cuenta..." : "Crear cuenta"}
-              onPress={handleRegister}
-              disabled={loading}
-            />
+          <Button
+            title={loading ? "Creando cuenta..." : "Crear cuenta"}
+            onPress={handleRegister}
+            disabled={loading}
+          />
 
-            <View style={styles.dividerRow}>
-              <View style={styles.line} />
-              <Text style={styles.or}>o</Text>
-              <View style={styles.line} />
-            </View>
+          <View style={styles.dividerRow}>
+            <View style={styles.line} />
+            <Text style={styles.or}>o</Text>
+            <View style={styles.line} />
+          </View>
 
-            <TouchableOpacity style={styles.google}>
-              <AntDesign name="google" size={22} color="#EA4335" />
-              <Text style={styles.googleText}>Continuar con Google</Text>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.google}>
+            <AntDesign name="google" size={22} color="#EA4335" />
+            <Text style={styles.googleText}>Continuar con Google</Text>
+          </TouchableOpacity>
 
-            <TouchableOpacity onPress={goBackToLogin} style={{ marginTop: 25 }}>
-              <Text style={styles.registerRow}>
-                <Text style={styles.registerText}>¿Ya tienes una cuenta? </Text>
-                <Text style={styles.registerLink}>Iniciar sesión</Text>
-              </Text>
-            </TouchableOpacity>
-
+          <TouchableOpacity onPress={goBackToLogin} style={{ marginTop: 25 }}>
+            <Text style={styles.registerRow}>
+              <Text style={styles.registerText}>¿Ya tienes una cuenta? </Text>
+              <Text style={styles.registerLink}>Iniciar sesión</Text>
+            </Text>
+          </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

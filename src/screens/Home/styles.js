@@ -98,7 +98,6 @@ export default StyleSheet.create({
     ...SHADOWS.card,
   },
 
-  // helpers for child components
   cardWidthHalf: {
     width: (width - SPACING.md * 3) / 2,
   },

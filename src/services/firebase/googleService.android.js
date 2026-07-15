@@ -1,14 +1,15 @@
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import { signOut } from "firebase/auth";
-import { auth } from "./firebaseConfig";
+import { WEB_CLIENT_ID } from "./googleAuth";
 
-export const logoutGoogle = async () => {
+export function configureGoogle() {
   try {
-    await GoogleSignin.signOut();
-    await signOut(auth);
-
+    GoogleSignin.configure({
+      webClientId: WEB_CLIENT_ID,
+      offlineAccess: true,
+    });
   } catch (error) {
-    console.log("Error al cerrar sesión:", error);
-    throw error;
+    console.log("[GoogleService][configure] error:", error);
   }
-};
+}
+
+export default configureGoogle;

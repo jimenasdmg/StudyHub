@@ -8,12 +8,8 @@ export default function useForgotController(navigation) {
   const [loading, setLoading] = useState(false);
 
   const handleReset = async () => {
-
     if (!email.trim()) {
-      return Alert.alert(
-        "Correo requerido",
-        "Ingresa tu correo electrónico."
-      );
+      return Alert.alert("Correo requerido", "Ingresa tu correo electrónico.");
     }
 
     // validar formato de correo
@@ -22,7 +18,6 @@ export default function useForgotController(navigation) {
     }
 
     try {
-
       setLoading(true);
 
       await resetPassword(email);
@@ -35,25 +30,20 @@ export default function useForgotController(navigation) {
             text: "Aceptar",
             onPress: () => navigation.goBack(),
           },
-        ]
+        ],
       );
 
       setEmail("");
-
     } catch (error) {
-
       let message = "Ocurrió un error.";
 
       switch (error.code) {
-
         case "auth/user-not-found":
-          message =
-            "No existe una cuenta registrada con ese correo.";
+          message = "No existe una cuenta registrada con ese correo.";
           break;
 
         case "auth/invalid-email":
-          message =
-            "Correo electrónico inválido.";
+          message = "Correo electrónico inválido.";
           break;
 
         default:
@@ -61,11 +51,8 @@ export default function useForgotController(navigation) {
       }
 
       Alert.alert("Error", message);
-
     } finally {
-
       setLoading(false);
-
     }
   };
 

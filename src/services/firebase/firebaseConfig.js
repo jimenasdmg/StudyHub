@@ -15,7 +15,7 @@ const firebaseConfig = {
   projectId: "studyhub-d796b",
   storageBucket: "studyhub-d796b.firebasestorage.app",
   messagingSenderId: "624388030823",
-  appId: "1:624388030823:web:e4afbaf35916c1d3d76fc2"
+  appId: "1:624388030823:web:e4afbaf35916c1d3d76fc2",
 };
 
 const app = initializeApp(firebaseConfig);

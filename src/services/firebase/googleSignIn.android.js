@@ -1,8 +1,29 @@
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { configureGoogle } from "./googleService.android";
 
-GoogleSignin.configure({
-  webClientId:
-    "624388030823-uv0utrt97euhl9c8h80if3fm449fe38c.apps.googleusercontent.com",
+export async function signIn() {
+  try {
+    configureGoogle();
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
 
-  offlineAccess: true,
-});
+    try {
+      const hasPrev = await GoogleSignin.hasPreviousSignIn();
+
+      if (hasPrev) {
+        await GoogleSignin.signOut();
+      }
+    } catch (e) {
+      console.log("[GoogleSignIn][android] clear previous session error:", e);
+    }
+
+    const userInfo = await GoogleSignin.signIn();
+    const tokens = await GoogleSignin.getTokens();
+
+    return tokens.idToken || userInfo.idToken;
+  } catch (error) {
+    console.log("[GoogleSignIn][android] error:", error);
+    throw error;
+  }
+}
+
+export default { signIn };
