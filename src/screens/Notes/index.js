@@ -16,13 +16,13 @@ export default function Notes() {
 
   const openCreate = () => {
     setEditing(null);
-    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "#5B5FEF" });
+    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "blue" });
     setModalVisible(true);
   };
 
   const openEdit = (subject) => {
     setEditing(subject);
-    setForm({ name: subject.name || "", teacher: subject.teacher || "", semester: subject.semester || "", schedule: subject.schedule || "", color: subject.color || "#5B5FEF" });
+    setForm({ name: subject.name || "", teacher: subject.teacher || "", semester: subject.semester || "", schedule: subject.schedule || "", color: subject.color || "blue" });
     setModalVisible(true);
   };
 
@@ -36,14 +36,14 @@ export default function Notes() {
     }
     setModalVisible(false);
     setEditing(null);
-    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "#5B5FEF" });
+    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "blue" });
   };
 
   const onDelete = async (subject) => {
     await removeSubject(subject.id);
     setModalVisible(false);
     setEditing(null);
-    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "#5B5FEF" });
+    setForm({ name: "", teacher: "", semester: "", schedule: "", color: "blue" });
   };
 
   return (
